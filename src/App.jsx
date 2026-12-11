@@ -24,8 +24,7 @@ export default function App() {
         <Contact />
       </main>
       <footer className="border-t border-white/10 py-8 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} {profile.name} · Built with React &amp; Tailwind CSS
-      </footer>
+        © {new Date().getFullYear()} {profile.name}      </footer>
     </div>
   )
 }

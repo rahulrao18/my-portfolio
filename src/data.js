@@ -99,4 +99,13 @@ export const projects = [
     gradient: 'from-fuchsia-500/40 to-purple-600/40',
     icon: '🔳',
   },
+  {
+    title: 'My Moments',
+    desc: 'A personal web app to capture and revisit your favourite moments.',
+    tags: ['Web App'],
+    live: 'https://rahulrao18.github.io/My-Momentss/',
+    code: 'https://github.com/rahulrao18/My-Momentss',
+    gradient: 'from-rose-500/40 to-orange-500/40',
+    icon: '📸',
+  },
 ]
