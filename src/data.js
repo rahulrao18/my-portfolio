@@ -8,7 +8,7 @@ export const profile = {
   phone: '+91 88897 27287',
   linkedin: 'https://linkedin.com/in/rahul-rao-422903245',
   github: 'https://github.com/rahulrao18',
-  cv: '/Rahul-Rao-CV.pdf',
+  cv: `${import.meta.env.BASE_URL}Rahul-Rao-CV.pdf`,
   summary: [
     'Full Stack Developer with 2+ years of experience building scalable B2B/CRM web applications using NestJS, Node.js, TypeScript, PostgreSQL and React.js.',
     'I own features end-to-end — from normalized relational database design and RESTful API architecture to AWS S3 cloud storage and React frontend integration. I was promoted from Software Development Intern to Full Stack Developer based on production delivery and system ownership.',
