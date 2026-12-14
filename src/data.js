@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Rahul Rao',
-  roles: ['Full Stack Developer', 'Backend Engineer', 'NestJS • TypeScript • PostgreSQL'],
+  roles: ['Full Stack Developer', 'Backend Developer', 'NestJS • TypeScript • PostgreSQL • React'],
   tagline:
     'I build scalable B2B/CRM web applications — from normalized database design and REST APIs to polished React interfaces.',
   location: 'Raipur, India · Open to relocate & remote',
@@ -18,7 +18,6 @@ export const profile = {
 export const stats = [
   { value: 2, suffix: '+', label: 'Years experience' },
   { value: 9, suffix: '+', label: 'Core CRM modules' },
-  { value: 1, suffix: '', label: 'Intern → Full-time promotion' },
 ]
 
 export const experience = {
@@ -28,11 +27,11 @@ export const experience = {
       title: 'Full Stack Developer',
       period: 'July 2025 – Present',
       points: [
-        'Architected and delivered end-to-end features across 9+ core CRM modules — including Leads, Opportunities, Forecasting, Credit Management and Timesheets — using NestJS, TypeScript and React.js.',
-        'Designed normalized PostgreSQL schemas and complex relational models with TypeORM (foreign keys, constraints, enums, query optimization) for high data integrity across multi-module workflows.',
-        'Engineered secure file upload and document management workflows integrating AWS S3 with PostgreSQL metadata tracking.',
-        'Built modular REST APIs with NestJS Controllers, Services, Dependency Injection and strict payload validation (DTOs, class-validator, class-transformer).',
-        'Maintained comprehensive Swagger/OpenAPI documentation, accelerating frontend-backend integration and reducing QA turnaround time.',
+        'Architected and delivered end-to-end features across two applications — a 9+ module CRM platform (Leads, Opportunities, Forecasting, Credit Management, Timesheets) built with NestJS, TypeScript and React.js, and a backend service built with Java Spring Boot.',
+        'Designed normalized relational schemas and complex data models (foreign keys, constraints, enums, query optimization) across PostgreSQL with TypeORM for the NestJS system, plus relational persistence for the Spring Boot project.',
+        'Engineered secure file upload and document management workflows integrating AWS S3 with database metadata tracking, streamlining file handling across client accounts.',
+        'Built modular, maintainable REST APIs and backend services using NestJS (Controllers, Services, Dependency Injection, DTOs, class-validator, class-transformer) alongside Java Spring Boot endpoints and business logic.',
+        'Standardized API contracts and streamlined cross-team delivery using Swagger/OpenAPI documentation, accelerating frontend-backend integration and reducing QA turnaround time.',
       ],
     },
     {
@@ -59,10 +58,10 @@ export const modules = [
 
 export const skills = [
   { group: 'Languages', items: ['TypeScript', 'JavaScript (ES6+)', 'SQL', 'Java'] },
-  { group: 'Backend & APIs', items: ['NestJS', 'Node.js', 'Express.js', 'RESTful APIs', 'Microservices', 'Swagger/OpenAPI'] },
-  { group: 'Databases & ORM', items: ['PostgreSQL', 'TypeORM', 'Database Design', 'Query Optimization'] },
-  { group: 'Frontend', items: ['React.js', 'Tailwind CSS', 'HTML5', 'CSS3', 'Responsive UI'] },
-  { group: 'Core Practices', items: ['DTO Validation', 'class-validator', 'RBAC', 'End-to-End Debugging'] },
+  { group: 'Backend & APIs', items: ['NestJS', 'Node.js', 'Express.js', 'Spring Boot', 'RESTful APIs', 'Microservices Fundamentals', 'Swagger/OpenAPI'] },
+  { group: 'Databases & ORM', items: ['PostgreSQL', 'TypeORM', 'Relational Database Design', 'Query Optimization'] },
+  { group: 'Frontend', items: ['React.js', 'Tailwind CSS', 'HTML5', 'CSS3', 'Responsive UI Integration'] },
+  { group: 'Core Practices', items: ['DTO Validation', 'class-validator', 'class-transformer', 'RBAC', 'End-to-End Debugging'] },
   { group: 'Cloud & Tools', items: ['AWS S3', 'Git', 'GitHub', 'Postman', 'Bruno', 'Linux'] },
 ]
 
