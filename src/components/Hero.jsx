@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'motion/react'
+import { motion, useTransform } from 'motion/react'
+import useMouse from './useMouse'
 import { profile } from '../data'
 
 function useTypewriter(words) {
@@ -30,14 +31,26 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
 }
 
+// A blurred background blob that drifts with the cursor; higher depth moves further.
+function Blob({ mouse, depth, position, look }) {
+  const x = useTransform(mouse.x, (v) => (v < 0 ? 0 : (v - window.innerWidth / 2) * depth))
+  const y = useTransform(mouse.y, (v) => (v < 0 ? 0 : (v - window.innerHeight / 2) * depth))
+  return (
+    <motion.div style={{ x, y }} className={`absolute ${position}`}>
+      <div className={`h-full w-full animate-blob rounded-full blur-3xl ${look}`} />
+    </motion.div>
+  )
+}
+
 export default function Hero() {
+  const mouse = useMouse({ stiffness: 50, damping: 20 })
   const typed = useTypewriter(profile.roles)
   return (
     <section id="home" className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[10%] top-[15%] h-80 w-80 animate-blob rounded-full bg-indigo-600/30 blur-3xl" />
-        <div className="absolute right-[10%] top-[30%] h-96 w-96 animate-blob rounded-full bg-purple-600/25 blur-3xl [animation-delay:-5s]" />
-        <div className="absolute bottom-[5%] left-[35%] h-72 w-72 animate-blob rounded-full bg-cyan-500/20 blur-3xl [animation-delay:-9s]" />
+      <div className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
+        <Blob mouse={mouse} depth={0.12} position="left-[10%] top-[15%] h-80 w-80" look="bg-indigo-600/30" />
+        <Blob mouse={mouse} depth={-0.09} position="right-[10%] top-[30%] h-96 w-96" look="bg-purple-600/25 [animation-delay:-5s]" />
+        <Blob mouse={mouse} depth={0.06} position="bottom-[5%] left-[35%] h-72 w-72" look="bg-cyan-500/20 [animation-delay:-9s]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.03)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
       </div>
 

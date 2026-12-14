@@ -1,3 +1,4 @@
+import ParticleField from './components/ParticleField'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -12,6 +13,7 @@ import { profile } from './data'
 export default function App() {
   return (
     <div className="font-sans antialiased">
+      <ParticleField />
       <Navbar />
       <main>
         <Hero />
