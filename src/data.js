@@ -72,6 +72,15 @@ export const education = [
 
 export const projects = [
   {
+    title: 'Raahi – AI Chatbot',
+    desc: 'An AI assistant powered by Google Gemini, with email sign-up, JWT authentication and context-aware conversations.',
+    tags: ['React', 'NestJS', 'MongoDB', 'Gemini API'],
+    live: 'https://rahulrao18.github.io/ai-chatbot/',
+    code: 'https://github.com/rahulrao18/ai-chatbot',
+    gradient: 'from-teal-500/40 to-cyan-600/40',
+    icon: '🤖',
+  },
+  {
     title: 'Weather Forecast',
     desc: 'A weather app to look up current conditions and forecasts for a location.',
     tags: ['Vite', 'Web App'],
