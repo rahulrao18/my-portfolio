@@ -21,7 +21,7 @@ export default function Projects() {
                 </ul>
                 <div className="mt-5 flex gap-3 text-sm">
                   <a href={p.live} target="_blank" rel="noreferrer" className="rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 px-4 py-1.5 font-medium">Live demo ↗</a>
-                  <a href={p.code} target="_blank" rel="noreferrer" className="glass rounded-full px-4 py-1.5 hover:border-indigo-400/60">Code ↗</a>
+                  {p.code && <a href={p.code} target="_blank" rel="noreferrer" className="glass rounded-full px-4 py-1.5 hover:border-indigo-400/60">Code ↗</a>}
                 </div>
               </div>
             </motion.article>

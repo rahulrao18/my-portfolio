@@ -72,6 +72,14 @@ export const education = [
 
 export const projects = [
   {
+    title: 'Money Manager',
+    desc: 'A personal finance app to track your credits and debits, with user accounts, secure sign-in and database-backed records.',
+    tags: ['Next.js', 'Authentication', 'Database'],
+    live: 'https://money-manager2-liard.vercel.app/login',
+    gradient: 'from-amber-500/40 to-emerald-600/40',
+    icon: '💰',
+  },
+  {
     title: 'Raahi – AI Chatbot',
     desc: 'An AI assistant powered by Google Gemini, with email sign-up, JWT authentication and context-aware conversations.',
     tags: ['React', 'NestJS', 'MongoDB', 'Gemini API'],

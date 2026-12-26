@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion, useTransform } from 'motion/react'
 import useMouse from './useMouse'
 import { profile } from '../data'
+import photo from '../assets/profile.jpg'
 
 function useTypewriter(words) {
   const [i, setI] = useState(0)
@@ -46,7 +47,7 @@ export default function Hero() {
   const mouse = useMouse({ stiffness: 50, damping: 20 })
   const typed = useTypewriter(profile.roles)
   return (
-    <section id="home" className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
+    <section id="home" className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24">
       <div className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
         <Blob mouse={mouse} depth={0.12} position="left-[10%] top-[15%] h-80 w-80" look="bg-indigo-600/30" />
         <Blob mouse={mouse} depth={-0.09} position="right-[10%] top-[30%] h-96 w-96" look="bg-purple-600/25 [animation-delay:-5s]" />
@@ -55,6 +56,15 @@ export default function Hero() {
       </div>
 
       <motion.div variants={{ show: { transition: { staggerChildren: 0.15 } } }} initial="hidden" animate="show" className="relative z-10 max-w-3xl text-center">
+        <motion.div variants={item} className="mx-auto mb-5 h-36 w-36 rounded-full p-1 shadow-xl shadow-indigo-500/30 sm:h-44 sm:w-44 relative">
+          {/* Only this layer spins, so the colours move around the ring while the photo stays still. */}
+          <div className="absolute inset-0 animate-[spin_4s_linear_infinite] rounded-full bg-[conic-gradient(#818cf8,#c084fc,#f472b6,#fbbf24,#34d399,#22d3ee,#818cf8)]" />
+          <div className="relative h-full w-full overflow-hidden rounded-full">
+            {/* Zoomed toward the face so it stays readable at avatar size. */}
+            <img src={photo} alt={profile.name} className="h-full w-full origin-[50%_30%] scale-[1.35] object-cover" />
+          </div>
+        </motion.div>
+        <br />
         <motion.span variants={item} className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-slate-300">
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
           Open to opportunities
