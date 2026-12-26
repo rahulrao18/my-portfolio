@@ -15,6 +15,8 @@
 }
 
 html { scroll-behavior: smooth; }
+/* Phones only: Tailwind sizes are rem-based, so this scales text and spacing down together. */
+@media (width < 40rem) { html { font-size: 87.5%; } }
 body { background: #070b17; color: #e2e8f0; }
 ::selection { background: #6366f1; color: white; }
 

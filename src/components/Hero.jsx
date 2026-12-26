@@ -70,7 +70,7 @@ export default function Hero() {
           Open to opportunities
         </motion.span>
         <motion.p variants={item} className="mb-2 text-lg text-slate-400">Hi, I&apos;m</motion.p>
-        <motion.h1 variants={item} className="text-5xl font-extrabold tracking-tight sm:text-7xl">
+        <motion.h1 variants={item} className="text-[2.5rem] font-extrabold tracking-tight sm:text-7xl">
           <span className="gradient-text">{profile.name}</span>
         </motion.h1>
         <motion.h2 variants={item} className="mt-4 h-9 text-xl font-medium text-slate-200 sm:text-2xl">
