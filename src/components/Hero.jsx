@@ -99,7 +99,7 @@ export default function Hero() {
           </div>
           <ul className="absolute -left-4 bottom-6 space-y-2 text-xs font-medium sm:-left-16">
             {highlights.map((h) => (
-              <li key={h.label} className="flex w-fit items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-white shadow-lg backdrop-blur-md">
+              <li key={h.label} className="flex w-fit items-center gap-2 rounded-lg border border-white/15 bg-black/65 px-3 py-2 text-white shadow-lg backdrop-blur-md">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0">
                   <path d={h.icon} />
                 </svg>

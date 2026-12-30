@@ -7,7 +7,6 @@ export default function Experience() {
     <Section
       id="experience"
       eyebrow="Experience"
-      centered
       title={<>Where I&apos;ve <span className="bg-gradient-to-r from-rose-200 to-rose-500 bg-clip-text text-transparent">Built &amp; Shipped</span></>}
       subtitle="Full-stack and backend engineering on B2B/CRM products."
     >
