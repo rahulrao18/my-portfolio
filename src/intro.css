@@ -32,3 +32,12 @@ html[data-intro][data-theme='dark'] #home svg.dark-fx { animation: intro-aura 1.
 @keyframes intro-labels { from { translate: -60px 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 @keyframes intro-aura { from { scale: 0.3; opacity: 0; } to { scale: 1; opacity: 1; } }
 @keyframes intro-halo { from { translate: 0 -260px; opacity: 0; } 40% { opacity: 1; } to { translate: 0 0; opacity: 1; } }
+
+/* Phones and tablets: the same opening without blur, filters or 3D, which slower devices struggle with. */
+@media (pointer: coarse), (width < 40rem) {
+  html[data-intro][data-theme] #home, html[data-intro][data-theme] #home .hero-name { animation: none; }
+  html[data-intro][data-theme] #home [data-photo] { animation: intro-rise 0.8s ease-out 0.1s both; }
+  html[data-intro][data-theme='light'] .intro-sky { animation: intro-fade 1s ease-out both; }
+}
+@keyframes intro-rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }

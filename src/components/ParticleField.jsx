@@ -21,6 +21,11 @@ export default function ParticleField() {
     const shift = { x: 0, y: 0 }
 
     const draw = () => {
+      // Light mode hides the dots, so nothing is calculated until dark mode is back.
+      if (!reduced && document.documentElement.dataset.theme === 'light') {
+        frame = requestAnimationFrame(draw)
+        return
+      }
       shift.x += ((mouse.x === null ? 0 : w / 2 - mouse.x) - shift.x) * 0.05
       shift.y += ((mouse.y === null ? 0 : h / 2 - mouse.y) - shift.y) * 0.05
       ctx.clearRect(0, 0, w, h)

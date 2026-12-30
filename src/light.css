@@ -172,3 +172,12 @@ html[data-ready] [data-mode='light'] .light-fx.halo { transition: translate 1.2s
 .sweep-dark { background: #fb7185; box-shadow: 0 0 24px 8px #dc2626, 0 -30px 60px 20px rgba(220, 38, 38, 0.35); }
 .sweep-light { background: #fff; box-shadow: 0 0 24px 8px #fde68a, 0 -30px 60px 20px rgba(253, 224, 130, 0.45); }
 @keyframes sweep { 0% { transform: translateY(0); opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(100dvh); opacity: 0; } }
+
+/* ---- Phones and tablets: a light switch that does not freeze slower devices. ---- */
+html[data-lite] *, html[data-lite] *::before, html[data-lite] *::after { transition: none !important; }
+html[data-lite]::view-transition-old(root) { animation: none; }
+html[data-lite]::view-transition-new(root) { animation: reveal 0.45s ease-out; }
+@keyframes reveal {
+  from { clip-path: circle(0 at var(--switch-x) var(--switch-y)); }
+  to { clip-path: circle(150% at var(--switch-x) var(--switch-y)); }
+}

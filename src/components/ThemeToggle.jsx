@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { createPortal, flushSync } from 'react-dom'
 
 const STEP = 350 // time between one part of the page changing and the next
 const EFFECTS = 2400 // long enough for the last effect to finish
 
 const zones = () => [...document.querySelectorAll('[data-zone]')]
 const setMode = (el, theme) => el.setAttribute('data-mode', theme)
+// Phones and tablets get a much cheaper switch, because the full one can freeze slower devices.
+const isLite = () => window.matchMedia('(pointer: coarse), (width < 40rem)').matches
 
 // The moon / sun button. It changes the page one visible part at a time, from the top down.
 export default function ThemeToggle() {
@@ -23,7 +25,36 @@ export default function ThemeToggle() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
-  const toggle = () => {
+  // Changes everything in one go. Where the browser supports it, the new colours then open out
+  // in a circle from the button. That animates a picture of the page, so it stays smooth.
+  const switchLite = (next, still, button) => {
+    const root = document.documentElement
+    const apply = () => {
+      flushSync(() => {
+        setTheme(next)
+        setSweep(null)
+      })
+      root.dataset.theme = next
+      zones().forEach((el) => {
+        el.removeAttribute('data-turn')
+        setMode(el, next)
+      })
+    }
+    const done = () => root.removeAttribute('data-lite')
+
+    root.setAttribute('data-lite', '') // turns the colour transitions off
+    if (still || !document.startViewTransition) {
+      apply()
+      requestAnimationFrame(() => requestAnimationFrame(done))
+      return
+    }
+    const box = button.getBoundingClientRect()
+    root.style.setProperty('--switch-x', `${box.left + box.width / 2}px`)
+    root.style.setProperty('--switch-y', `${box.top + box.height / 2}px`)
+    document.startViewTransition(apply).finished.finally(done)
+  }
+
+  const toggle = (event) => {
     const next = theme === 'dark' ? 'light' : 'dark'
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     timers.current.forEach(clearTimeout)
@@ -32,13 +63,16 @@ export default function ThemeToggle() {
 
     // A switch during the opening animation ends the opening.
     document.documentElement.removeAttribute('data-intro')
-    setTheme(next)
-    document.documentElement.dataset.theme = next
     try {
       localStorage.setItem('theme', next)
     } catch {
       // Storage can be blocked. The switch still works for this visit.
     }
+
+    if (isLite()) return switchLite(next, still, event.currentTarget)
+
+    setTheme(next)
+    document.documentElement.dataset.theme = next
 
     let turn = 0
     zones().forEach((el) => {
