@@ -103,7 +103,7 @@ export default function Hero() {
           </div>
           <Halo />
           <Sparkles />
-          <ul className="absolute z-20 -left-4 bottom-2 space-y-1 text-[0.6rem] sm:bottom-6 sm:space-y-2 sm:text-xs font-medium sm:-left-16">
+          <ul className="intro-labels absolute z-20 -left-4 bottom-2 space-y-1 text-[0.6rem] sm:bottom-6 sm:space-y-2 sm:text-xs font-medium sm:-left-16">
             {highlights.map((h) => (
               <li key={h.label} style={{ animationDelay: h.delay }} className="animate-spark flex w-fit items-center gap-1 rounded-md sm:gap-2 sm:rounded-lg border border-white/15 bg-black/65 px-1.5 py-0.5 text-white sm:px-3 sm:py-2 shadow-lg backdrop-blur-md">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-2.5 w-2.5 shrink-0 sm:h-4 sm:w-4">

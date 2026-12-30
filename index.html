@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Asks for the opening animation, unless the visitor prefers reduced motion. -->
+    <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.intro = ''</script>
     <!-- Puts the saved theme on the page before anything is drawn. Light is the default. -->
     <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light' } catch { document.documentElement.dataset.theme = 'light' }</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

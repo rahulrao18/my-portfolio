@@ -10,7 +10,7 @@ const clouds = [
 
 export function Sky() {
   return (
-    <div aria-hidden="true" className="light-fx pointer-events-none absolute inset-0 overflow-hidden">
+    <div aria-hidden="true" className="light-fx intro-sky pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,rgba(253,224,130,.45),transparent_60%),radial-gradient(ellipse_at_10%_10%,rgba(147,205,250,.55),transparent_55%)]" />
       {clouds.map((c) => (
         <svg key={c.left} viewBox="0 0 200 100" fill="#fff" className="cloud absolute max-sm:scale-60" style={{ left: c.left, top: c.top, width: c.width, animationDuration: c.time }}>
@@ -24,7 +24,7 @@ export function Sky() {
 // Glow and rings behind the photo.
 export function Aura() {
   return (
-    <div aria-hidden="true" className="light-fx pointer-events-none absolute inset-0">
+    <div aria-hidden="true" className="light-fx intro-aura pointer-events-none absolute inset-0">
       <div className="absolute -inset-12 rounded-full bg-[radial-gradient(closest-side,rgba(253,224,130,.6),transparent)]" />
       {['0s', '1.6s', '3.2s'].map((delay) => <div key={delay} className="aura-ring absolute -inset-5 rounded-full" style={{ animationDelay: delay }} />)}
     </div>

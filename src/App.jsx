@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import ParticleField from './components/ParticleField'
 import useCenterCard from './components/useCenterCard'
 import Navbar from './components/Navbar'
@@ -15,6 +16,11 @@ const year = new Date().getFullYear()
 
 export default function App() {
   useCenterCard()
+  // The opening animation plays once. Removing the flag stops it replaying later.
+  useEffect(() => {
+    const timer = setTimeout(() => document.documentElement.removeAttribute('data-intro'), 3000)
+    return () => clearTimeout(timer)
+  }, [])
   return (
     <div className="font-sans antialiased">
       <ParticleField />

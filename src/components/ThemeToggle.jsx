@@ -30,6 +30,8 @@ export default function ThemeToggle() {
     timers.current = []
     const later = (fn, ms) => timers.current.push(setTimeout(fn, ms))
 
+    // A switch during the opening animation ends the opening.
+    document.documentElement.removeAttribute('data-intro')
     setTheme(next)
     document.documentElement.dataset.theme = next
     try {
