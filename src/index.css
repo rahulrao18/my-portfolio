@@ -4,7 +4,9 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --animate-flow: flow 3s linear infinite;
+  --animate-spark: spark 3s linear infinite; /* same duration as flow, so they stay in step */
   --animate-blob: blob 14s ease-in-out infinite;
+  --animate-type: type 6s steps(8) infinite backwards;
   --animate-blink: blink 1s step-end infinite;
   --animate-float: float 6s ease-in-out infinite;
   @keyframes blob {
@@ -13,6 +15,14 @@
     66% { transform: translate(-40px, 50px) scale(0.9); }
   }
   @keyframes flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes spark {
+    0%, 100% { border-color: #fb7185; box-shadow: 0 0 16px rgba(244, 63, 94, 0.8); scale: 1.05; color: #f43f5e; }
+    15%, 85% { border-color: rgba(255, 255, 255, 0.15); box-shadow: 0 0 0 rgba(244, 63, 94, 0); scale: 1; color: #fff; }
+  }
+  @keyframes type {
+    0%, 96%, 100% { transform: scaleX(0); }
+    6%, 90% { transform: scaleX(1); }
+  }
   @keyframes blink { 50% { opacity: 0; } }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 }

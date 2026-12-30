@@ -35,10 +35,7 @@ export default function Navbar() {
         <nav className="flex items-center justify-between gap-3 px-4 py-2.5">
           <a href="#home" className="flex items-center gap-3">
             <span className="text-2xl font-extrabold">RR<span className="text-rose-500">.</span></span>
-            <span className="text-xs leading-tight">
-              <span className="block font-semibold">{profile.name}</span>
-              <span className="block text-neutral-500">— Full Stack</span>
-            </span>
+            <span className="text-xs font-semibold leading-tight">{profile.name}</span>
           </a>
           <ul className="hidden items-center gap-1 lg:flex">
             {mainLinks.map((l) => (

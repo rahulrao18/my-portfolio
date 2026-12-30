@@ -7,11 +7,12 @@ import { profile } from '../data'
 import photo from '../assets/profile.webp'
 
 // Outline icons drawn with the current text colour. Each path is on a 24x24 grid.
+// Each delay times the label's glow to the moment the circuit pulse passes through it.
 const highlights = [
-  { label: 'Full Stack Web Developer', icon: 'M8 7l-5 5 5 5M16 7l5 5-5 5' },
-  { label: '9+ CRM Modules Shipped', icon: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9' },
-  { label: 'System Designer', icon: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4' },
-  { label: 'Master of Computer Application', icon: 'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6' },
+  { label: 'Full Stack Web Developer', delay: '-2.32s', icon: 'M8 7l-5 5 5 5M16 7l5 5-5 5' },
+  { label: '9+ CRM Modules Shipped', delay: '-2.65s', icon: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9' },
+  { label: 'System Designer', delay: '-2.99s', icon: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4' },
+  { label: 'Master of Computer Application', delay: '-0.32s', icon: 'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6' },
 ]
 
 const item = {
@@ -99,7 +100,7 @@ export default function Hero() {
           </div>
           <ul className="absolute -left-4 bottom-2 space-y-1 text-[0.6rem] sm:bottom-6 sm:space-y-2 sm:text-xs font-medium sm:-left-16">
             {highlights.map((h) => (
-              <li key={h.label} className="flex w-fit items-center gap-1 rounded-md sm:gap-2 sm:rounded-lg border border-white/15 bg-black/65 px-1.5 py-0.5 text-white sm:px-3 sm:py-2 shadow-lg backdrop-blur-md">
+              <li key={h.label} style={{ animationDelay: h.delay }} className="animate-spark flex w-fit items-center gap-1 rounded-md sm:gap-2 sm:rounded-lg border border-white/15 bg-black/65 px-1.5 py-0.5 text-white sm:px-3 sm:py-2 shadow-lg backdrop-blur-md">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-2.5 w-2.5 shrink-0 sm:h-4 sm:w-4">
                   <path d={h.icon} />
                 </svg>
