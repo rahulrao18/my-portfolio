@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import Section from './Section'
+import Section, { Accent } from './Section'
 import Reveal from './Reveal'
 import PhoneToggle from './PhoneToggle'
 import { modules } from '../data'
@@ -11,7 +11,7 @@ export default function Work() {
     <Section
       id="work"
       eyebrow="Work & Architecture"
-      title={<>CRM Platform <span className="bg-gradient-to-r from-rose-200 to-rose-500 bg-clip-text text-transparent">Modules</span></>}
+      title={<>CRM Platform <Accent>Modules</Accent></>}
     >
       <Reveal>
         <p className="-mt-6 mb-5 max-w-2xl text-neutral-400">End-to-end features I designed and delivered across the B2B CRM web application at AUM Tech Labs.</p>

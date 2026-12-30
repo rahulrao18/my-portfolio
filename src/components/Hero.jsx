@@ -4,7 +4,7 @@ import Circuit from './Circuit'
 import useMouse from './useMouse'
 import LoadingImage from './LoadingImage'
 import { profile } from '../data'
-import photo from '../assets/profile.jpg'
+import photo from '../assets/profile.webp'
 
 // Outline icons drawn with the current text colour. Each path is on a 24x24 grid.
 const highlights = [

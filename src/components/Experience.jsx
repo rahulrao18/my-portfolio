@@ -1,4 +1,4 @@
-import Section from './Section'
+import Section, { Accent } from './Section'
 import Reveal from './Reveal'
 import PhoneToggle from './PhoneToggle'
 import { experience } from '../data'
@@ -29,7 +29,7 @@ export default function Experience() {
     <Section
       id="experience"
       eyebrow="Experience"
-      title={<>Where I&apos;ve <span className="bg-gradient-to-r from-rose-200 to-rose-500 bg-clip-text text-transparent">Built &amp; Shipped</span></>}
+      title={<>Where I&apos;ve <Accent>Built &amp; Shipped</Accent></>}
       subtitle="Full-stack and backend engineering on B2B/CRM products."
     >
       <ol>

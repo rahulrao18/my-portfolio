@@ -11,6 +11,8 @@ import Education from './components/Education'
 import Contact from './components/Contact'
 import { profile } from './data'
 
+const year = new Date().getFullYear()
+
 export default function App() {
   useCenterCard()
   return (
@@ -28,7 +30,8 @@ export default function App() {
         <Contact />
       </main>
       <footer className="border-t border-white/10 py-8 text-center text-sm text-neutral-500">
-        © {new Date().getFullYear()} {profile.name}      </footer>
+        © {year} {profile.name}
+      </footer>
     </div>
   )
 }

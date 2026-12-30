@@ -1,9 +1,9 @@
-import moneyManager from './assets/projects/money-manager.jpg'
-import raahi from './assets/projects/raahi.jpg'
-import weather from './assets/projects/weather.jpg'
-import expense from './assets/projects/expense.jpg'
-import qrCode from './assets/projects/qr-code.jpg'
-import moments from './assets/projects/moments.jpg'
+import moneyManager from './assets/projects/money-manager.webp'
+import raahi from './assets/projects/raahi.webp'
+import weather from './assets/projects/weather.webp'
+import expense from './assets/projects/expense.webp'
+import qrCode from './assets/projects/qr-code.webp'
+import moments from './assets/projects/moments.webp'
 
 export const profile = {
   name: 'Rahul Rao',

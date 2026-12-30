@@ -52,8 +52,11 @@ export default function ParticleField() {
         ctx.fill()
         for (let j = i + 1; j < points.length; j++) {
           const b = points[j]
-          const dist = Math.hypot(a.x - b.x, a.y - b.y)
-          if (dist < LINK) {
+          const dx = a.x - b.x
+          const dy = a.y - b.y
+          const squared = dx * dx + dy * dy
+          if (squared < LINK * LINK) {
+            const dist = Math.sqrt(squared)
             ctx.strokeStyle = `rgba(255, 228, 228, ${0.22 * (1 - dist / LINK)})`
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)

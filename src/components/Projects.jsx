@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import Section from './Section'
+import Section, { Accent } from './Section'
 import Reveal from './Reveal'
 import LoadingImage from './LoadingImage'
 import { projects } from '../data'
@@ -9,7 +9,7 @@ export default function Projects() {
     <Section
       id="projects"
       eyebrow="Featured Projects"
-      title={<>Things I&apos;ve <span className="bg-gradient-to-r from-rose-200 to-rose-500 bg-clip-text text-transparent">built on the side</span></>}
+      title={<>Things I&apos;ve <Accent>built on the side</Accent></>}
       subtitle="Personal apps and utilities I built outside client work."
     >
       <div className="rail grid gap-5 md:grid-cols-2 lg:grid-cols-3">

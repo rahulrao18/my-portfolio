@@ -22,7 +22,10 @@ export default function Navbar() {
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     )
-    sections.forEach((l) => document.getElementById(l) && io.observe(document.getElementById(l)))
+    sections.forEach((id) => {
+      const section = document.getElementById(id)
+      if (section) io.observe(section)
+    })
     return () => io.disconnect()
   }, [])
 
