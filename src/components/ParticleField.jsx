@@ -45,7 +45,7 @@ export default function ParticleField() {
         return { x, y, r: 0.8 + d.depth * 1.6 }
       })
 
-      ctx.fillStyle = 'rgba(165, 180, 252, 0.7)'
+      ctx.fillStyle = 'rgba(255, 237, 237, 0.75)'
       points.forEach((a, i) => {
         ctx.beginPath()
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2)
@@ -54,7 +54,7 @@ export default function ParticleField() {
           const b = points[j]
           const dist = Math.hypot(a.x - b.x, a.y - b.y)
           if (dist < LINK) {
-            ctx.strokeStyle = `rgba(129, 140, 248, ${0.25 * (1 - dist / LINK)})`
+            ctx.strokeStyle = `rgba(255, 228, 228, ${0.22 * (1 - dist / LINK)})`
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)

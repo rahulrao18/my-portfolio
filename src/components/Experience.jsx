@@ -4,27 +4,60 @@ import { experience } from '../data'
 
 export default function Experience() {
   return (
-    <Section id="experience" eyebrow="Experience" title={experience.company}>
-      <div className="relative ml-3 border-l border-indigo-500/30 pl-8">
-        {experience.roles.map((r, i) => (
-          <Reveal key={r.title} delay={i * 0.1} className="relative mb-12 last:mb-0">
-            <span className="absolute -left-[41px] top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#070b17] ring-2 ring-indigo-400">
-              <span className="h-2 w-2 rounded-full bg-indigo-400" />
-            </span>
-            <div className="glass rounded-2xl p-6 transition hover:border-indigo-400/40">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-xl font-semibold">{r.title}</h3>
-                <span className="rounded-full bg-indigo-500/15 px-3 py-1 text-sm text-indigo-300">{r.period}</span>
+    <Section
+      id="experience"
+      eyebrow="Experience"
+      centered
+      title={<>Where I&apos;ve <span className="bg-gradient-to-r from-rose-200 to-rose-500 bg-clip-text text-transparent">Built &amp; Shipped</span></>}
+      subtitle="Full-stack and backend engineering on B2B/CRM products."
+    >
+      <ol>
+        {experience.roles.map((r, i) => {
+          const current = i === 0
+          return (
+            <li key={r.title} className="grid grid-cols-[24px_minmax(0,1fr)] gap-x-3 md:grid-cols-[170px_24px_minmax(0,1fr)]">
+              <div className="col-start-2 mb-3 font-semibold uppercase tracking-wide md:col-start-1 md:row-start-1 md:mb-0 md:pt-6 md:text-right">
+                {experience.company}
               </div>
-              <ul className="mt-4 space-y-3 text-slate-300">
-                {r.points.map((p) => (
-                  <li key={p} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-purple-400" /><span>{p}</span></li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+              {/* The line and dot of the timeline. */}
+              <div aria-hidden="true" className="relative col-start-1 row-span-2 row-start-1 flex justify-center md:col-start-2 md:row-span-1">
+                <span className={`absolute inset-y-0 w-px ${current ? 'bg-red-500/60' : 'bg-white/15'}`} />
+                <span className={`relative mt-7 h-3 w-3 rounded-full ${current ? 'bg-rose-500 shadow-[0_0_12px_3px_rgba(244,63,94,.6)]' : 'bg-neutral-500'}`} />
+              </div>
+              <Reveal delay={i * 0.1} className="col-start-2 min-w-0 pb-6 md:col-start-3 md:row-start-1">
+                <article className={`panel p-6 transition-colors hover:border-red-400/40 ${current ? 'border-red-400/25 bg-red-950/25' : ''}`}>
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="min-w-0 flex-1 basis-72">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h3 className="text-xl font-semibold">{r.title}</h3>
+                        <span className="chip">{r.period}</span>
+                      </div>
+                      <p className="mt-3 text-sm leading-relaxed text-neutral-300">{r.summary}</p>
+                    </div>
+                    {r.facts && (
+                      <ul className="space-y-1 rounded-xl border border-red-400/25 bg-red-900/15 px-4 py-3 font-mono text-xs text-red-100">
+                        {r.facts.map((f) => <li key={f}>▪ {f}</li>)}
+                      </ul>
+                    )}
+                  </div>
+                  <h4 className="mb-3 mt-5 text-sm font-semibold">Key Highlights</h4>
+                  <div className={`grid gap-3 ${r.highlights.length > 1 ? 'lg:grid-cols-3' : ''}`}>
+                    {r.highlights.map((h) => (
+                      <div key={h.title} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                        <h5 className="text-sm font-semibold">{h.title}</h5>
+                        <p className="mt-2 text-xs leading-relaxed text-neutral-400">{h.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">
+                    {r.tech.map((t) => <li key={t} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-neutral-300">{t}</li>)}
+                  </ul>
+                </article>
+              </Reveal>
+            </li>
+          )
+        })}
+      </ol>
     </Section>
   )
 }

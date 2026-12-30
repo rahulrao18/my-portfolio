@@ -1,3 +1,10 @@
+import moneyManager from './assets/projects/money-manager.jpg'
+import raahi from './assets/projects/raahi.jpg'
+import weather from './assets/projects/weather.jpg'
+import expense from './assets/projects/expense.jpg'
+import qrCode from './assets/projects/qr-code.jpg'
+import moments from './assets/projects/moments.jpg'
+
 export const profile = {
   name: 'Rahul Rao',
   roles: ['Full Stack Developer', 'Backend Developer', 'NestJS • TypeScript • PostgreSQL • React'],
@@ -26,34 +33,36 @@ export const experience = {
     {
       title: 'Full Stack Developer',
       period: 'July 2025 – Present',
-      points: [
-        'Architected and delivered end-to-end features across two applications — a 9+ module CRM platform (Leads, Opportunities, Forecasting, Credit Management, Timesheets) built with NestJS, TypeScript and React.js, and a backend service built with Java Spring Boot.',
-        'Designed normalized relational schemas and complex data models (foreign keys, constraints, enums, query optimization) across PostgreSQL with TypeORM for the NestJS system, plus relational persistence for the Spring Boot project.',
-        'Engineered secure file upload and document management workflows integrating AWS S3 with database metadata tracking, streamlining file handling across client accounts.',
-        'Built modular, maintainable REST APIs and backend services using NestJS (Controllers, Services, Dependency Injection, DTOs, class-validator, class-transformer) alongside Java Spring Boot endpoints and business logic.',
-        'Standardized API contracts and streamlined cross-team delivery using Swagger/OpenAPI documentation, accelerating frontend-backend integration and reducing QA turnaround time.',
+      summary: 'Architected and delivered end-to-end features across two applications: a 9+ module CRM platform (Leads, Opportunities, Forecasting, Credit Management, Timesheets) and a Java Spring Boot backend service.',
+      facts: ['9+ CRM modules', '2 applications', 'AWS S3 uploads'],
+      highlights: [
+        { title: 'CRM & Backend Architecture', text: 'Modular REST APIs and services in NestJS (controllers, services, dependency injection, DTOs, validation), plus Spring Boot endpoints and business logic.' },
+        { title: 'Database & Data Modeling', text: 'Normalized PostgreSQL schemas with TypeORM (foreign keys, constraints, enums, query optimization), and AWS S3 document workflows with metadata tracking.' },
+        { title: 'API Contracts & Delivery', text: 'Standardized API contracts with Swagger/OpenAPI, speeding up frontend-backend integration and reducing QA turnaround time.' },
       ],
+      tech: ['NestJS', 'TypeScript', 'React', 'Java Spring Boot', 'PostgreSQL', 'TypeORM', 'AWS S3', 'Swagger / OpenAPI'],
     },
     {
       title: 'Software Development Intern',
       period: 'November 2024 – June 2025',
-      points: [
-        'Developed backend CRUD operations, business logic and REST endpoints for Contacts, Companies and Tasks modules in NestJS and PostgreSQL.',
-        'Integrated React.js UI components with backend APIs and resolved cross-layer bugs across frontend, TypeORM and database layers — earning a full-time conversion.',
+      summary: 'Developed backend CRUD operations, business logic and REST endpoints for the Contacts, Companies and Tasks modules in NestJS and PostgreSQL.',
+      highlights: [
+        { title: 'Integration & Debugging', text: 'Integrated React.js UI components with backend APIs and resolved bugs across the frontend, TypeORM and database layers, earning a full-time conversion.' },
       ],
+      tech: ['NestJS', 'PostgreSQL', 'TypeORM', 'React', 'REST APIs'],
     },
   ],
 }
 
 export const modules = [
-  { icon: '🎯', name: 'Leads', desc: 'Capture, qualify and track prospects.' },
-  { icon: '💼', name: 'Opportunities', desc: 'Pipeline and deal-stage management.' },
-  { icon: '📈', name: 'Forecasting', desc: 'Revenue projections across the pipeline.' },
-  { icon: '💳', name: 'Credit Management', desc: 'Client credit limits and tracking.' },
-  { icon: '⏱️', name: 'Timesheets', desc: 'Time logging and approvals.' },
-  { icon: '👥', name: 'Contacts & Companies', desc: 'Relational account and people data.' },
-  { icon: '✅', name: 'Tasks', desc: 'Assignments and follow-ups.' },
-  { icon: '☁️', name: 'Document Management', desc: 'AWS S3 uploads with Postgres metadata.' },
+  { icon: '🎯', name: 'Leads', tag: 'Pipeline', points: 'Capture • Qualify • Track', desc: 'Capture, qualify and track prospects.' },
+  { icon: '💼', name: 'Opportunities', tag: 'Sales', points: 'Pipeline • Deal stages', desc: 'Pipeline and deal-stage management.' },
+  { icon: '📈', name: 'Forecasting', tag: 'Revenue', points: 'Projections • Pipeline', desc: 'Revenue projections across the pipeline.' },
+  { icon: '💳', name: 'Credit Management', tag: 'Finance', points: 'Credit limits • Tracking', desc: 'Client credit limits and tracking.' },
+  { icon: '⏱️', name: 'Timesheets', tag: 'Operations', points: 'Time logs • Approvals', desc: 'Time logging and approvals.' },
+  { icon: '👥', name: 'Contacts & Companies', tag: 'CRM Core', points: 'Accounts • People', desc: 'Relational account and people data.' },
+  { icon: '✅', name: 'Tasks', tag: 'Productivity', points: 'Assignments • Follow-ups', desc: 'Assignments and follow-ups.' },
+  { icon: '☁️', name: 'Document Management', tag: 'Storage', points: 'AWS S3 • Metadata', desc: 'AWS S3 uploads with Postgres metadata.' },
 ]
 
 export const skills = [
@@ -73,55 +82,55 @@ export const education = [
 export const projects = [
   {
     title: 'Money Manager',
+    features: ['Secure sign-in', 'Credit & debit records'],
     desc: 'A personal finance app to track your credits and debits, with user accounts, secure sign-in and database-backed records.',
     tags: ['Next.js', 'Authentication', 'Database'],
     live: 'https://money-manager2-liard.vercel.app/login',
-    gradient: 'from-amber-500/40 to-emerald-600/40',
-    icon: '💰',
+    image: moneyManager,
   },
   {
     title: 'Raahi – AI Chatbot',
+    features: ['JWT auth', 'Context-aware chat'],
     desc: 'An AI assistant powered by Google Gemini, with email sign-up, JWT authentication and context-aware conversations.',
     tags: ['React', 'NestJS', 'MongoDB', 'Gemini API'],
     live: 'https://rahulrao18.github.io/ai-chatbot/',
     code: 'https://github.com/rahulrao18/ai-chatbot',
-    gradient: 'from-teal-500/40 to-cyan-600/40',
-    icon: '🤖',
+    image: raahi,
   },
   {
     title: 'Weather Forecast',
+    features: ['Current conditions', 'Forecasts'],
     desc: 'A weather app to look up current conditions and forecasts for a location.',
     tags: ['Vite', 'Web App'],
     live: 'https://rahulrao18.github.io/weather-forecast/',
     code: 'https://github.com/rahulrao18/weather-forecast',
-    gradient: 'from-sky-500/40 to-indigo-600/40',
-    icon: '🌦️',
+    image: weather,
   },
   {
     title: 'Expense Tracker',
+    features: ['Income tracking', 'Expense tracking'],
     desc: 'Track your income and expenses and keep an eye on where your money goes.',
     tags: ['Vite', 'Web App'],
     live: 'https://rahulrao18.github.io/expense-tracker/',
     code: 'https://github.com/rahulrao18/expense-tracker',
-    gradient: 'from-emerald-500/40 to-teal-600/40',
-    icon: '💸',
+    image: expense,
   },
   {
     title: 'QR Code Generator',
+    features: ['Text or link', 'Instant output'],
     desc: 'Generate QR codes instantly from any text or link.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     live: 'https://rahulrao18.github.io/qr-code-gen/',
     code: 'https://github.com/rahulrao18/qr-code-gen',
-    gradient: 'from-fuchsia-500/40 to-purple-600/40',
-    icon: '🔳',
+    image: qrCode,
   },
   {
     title: 'My Moments',
+    features: ['Personal memories'],
     desc: 'A personal web app to capture and revisit your favourite moments.',
     tags: ['Web App'],
     live: 'https://rahulrao18.github.io/My-Momentss/',
     code: 'https://github.com/rahulrao18/My-Momentss',
-    gradient: 'from-rose-500/40 to-orange-500/40',
-    icon: '📸',
+    image: moments,
   },
 ]
