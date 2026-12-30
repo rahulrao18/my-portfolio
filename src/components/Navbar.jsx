@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, useScroll, useSpring } from 'motion/react'
+import ThemeToggle from './ThemeToggle'
 import { profile } from '../data'
 
 // Every section is watched and listed in the mobile menu; the desktop bar shows the main ones.
@@ -30,8 +31,8 @@ export default function Navbar() {
   }, [])
 
   return (
-    <motion.header initial={{ y: -80 }} animate={{ y: 0 }} transition={{ duration: 0.6 }} className="fixed inset-x-0 top-3 z-50 px-3">
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-red-400/25 bg-[#160c0e]/75 shadow-[0_0_30px_rgba(220,38,38,.25)] backdrop-blur-md">
+    <motion.header data-zone initial={{ y: -80 }} animate={{ y: 0 }} transition={{ duration: 0.6 }} className="fixed inset-x-0 top-3 z-50 px-3">
+      <div className="nav-shell mx-auto max-w-6xl overflow-hidden rounded-2xl border border-red-400/25 bg-[#160c0e]/75 shadow-[0_0_30px_rgba(220,38,38,.25)] backdrop-blur-md">
         <nav className="flex items-center justify-between gap-3 px-4 py-2.5">
           <a href="#home" className="flex items-center gap-3">
             <span className="text-2xl font-extrabold">RR<span className="text-rose-500">.</span></span>
@@ -57,6 +58,7 @@ export default function Navbar() {
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4"><path d={s.path} /></svg>
               </a>
             ))}
+            <ThemeToggle />
             <a href="#contact" className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-neutral-900 hover:bg-neutral-200">Let&apos;s Talk ↗</a>
             <button type="button" className="px-1 text-2xl text-neutral-300 lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
               {open ? '✕' : '☰'}

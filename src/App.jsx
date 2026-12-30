@@ -29,7 +29,7 @@ export default function App() {
         <Education />
         <Contact />
       </main>
-      <footer className="border-t border-white/10 py-8 text-center text-sm text-neutral-500">
+      <footer data-zone className="border-t border-white/10 py-8 text-center text-sm text-neutral-500">
         © {year} {profile.name}
       </footer>
     </div>

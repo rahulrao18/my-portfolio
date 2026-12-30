@@ -25,7 +25,7 @@ const bars = [
 
 export default function Circuit() {
   return (
-    <svg aria-hidden="true" viewBox="-80 -50 480 496" preserveAspectRatio="none" fill="none" className="pointer-events-none absolute -left-1/4 -top-[12.6%] h-[125.2%] w-[150%]">
+    <svg aria-hidden="true" viewBox="-80 -50 480 496" preserveAspectRatio="none" fill="none" className="dark-fx pointer-events-none absolute -left-1/4 -top-[12.6%] h-[125.2%] w-[150%]">
       <g fill="rgba(255,255,255,.18)">
         {/* The bars type out one after another. The two blocks (left of x = 0, and the rest) run side by side. */}
         {bars.map(([x, y, width], i) => {
