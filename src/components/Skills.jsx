@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import Section, { Accent } from './Section'
 import Reveal from './Reveal'
+import PhoneToggle from './PhoneToggle'
 import { skills } from '../data'
 
 const icons = { Languages: '⌨️', 'Backend & APIs': '⚙️', 'Databases & ORM': '🗄️', Frontend: '🎨', 'Core Practices': '🧩', 'Cloud & Tools': '☁️' }
@@ -8,7 +9,8 @@ const icons = { Languages: '⌨️', 'Backend & APIs': '⚙️', 'Databases & OR
 export default function Skills() {
   return (
     <Section id="skills" eyebrow="Skills" title={<>Technical <Accent>toolkit</Accent></>} subtitle="The languages, frameworks and practices I work with.">
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <PhoneToggle label={`View all ${skills.length} skill groups`}>
+      <div className="rail grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {skills.map((g, i) => (
           <Reveal key={g.group} delay={(i % 3) * 0.08}>
             <motion.div whileHover={{ y: -8 }} className="panel group h-full p-5 transition-colors hover:border-red-400/50 hover:bg-red-500/10">
@@ -23,6 +25,7 @@ export default function Skills() {
           </Reveal>
         ))}
       </div>
+      </PhoneToggle>
     </Section>
   )
 }

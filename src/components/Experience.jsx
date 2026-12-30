@@ -1,6 +1,28 @@
 import Section from './Section'
 import Reveal from './Reveal'
+import PhoneToggle from './PhoneToggle'
 import { experience } from '../data'
+
+// The body of a role card.
+function Details({ role, withSummary = false }) {
+  return (
+    <>
+      {withSummary && <p className="mt-3 text-sm leading-relaxed text-neutral-300">{role.summary}</p>}
+      <h4 className="mb-3 mt-5 text-sm font-semibold">Key Highlights</h4>
+      <div className={`grid gap-3 ${role.highlights.length > 1 ? 'lg:grid-cols-3' : ''}`}>
+        {role.highlights.map((h) => (
+          <div key={h.title} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+            <h5 className="text-sm font-semibold">{h.title}</h5>
+            <p className="mt-2 text-xs leading-relaxed text-neutral-400">{h.text}</p>
+          </div>
+        ))}
+      </div>
+      <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">
+        {role.tech.map((t) => <li key={t} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-neutral-300">{t}</li>)}
+      </ul>
+    </>
+  )
+}
 
 export default function Experience() {
   return (
@@ -31,7 +53,7 @@ export default function Experience() {
                         <h3 className="text-xl font-semibold">{r.title}</h3>
                         <span className="chip">{r.period}</span>
                       </div>
-                      <p className="mt-3 text-sm leading-relaxed text-neutral-300">{r.summary}</p>
+                      {current && <p className="mt-3 text-sm leading-relaxed text-neutral-300">{r.summary}</p>}
                     </div>
                     {r.facts && (
                       <ul className="space-y-1 rounded-xl border border-red-400/25 bg-red-900/15 px-4 py-3 font-mono text-xs text-red-100">
@@ -39,18 +61,7 @@ export default function Experience() {
                       </ul>
                     )}
                   </div>
-                  <h4 className="mb-3 mt-5 text-sm font-semibold">Key Highlights</h4>
-                  <div className={`grid gap-3 ${r.highlights.length > 1 ? 'lg:grid-cols-3' : ''}`}>
-                    {r.highlights.map((h) => (
-                      <div key={h.title} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                        <h5 className="text-sm font-semibold">{h.title}</h5>
-                        <p className="mt-2 text-xs leading-relaxed text-neutral-400">{h.text}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">
-                    {r.tech.map((t) => <li key={t} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-neutral-300">{t}</li>)}
-                  </ul>
+                  {current ? <Details role={r} /> : <div className="mt-4 sm:mt-0"><PhoneToggle label="Show details"><Details role={r} withSummary /></PhoneToggle></div>}
                 </article>
               </Reveal>
             </li>

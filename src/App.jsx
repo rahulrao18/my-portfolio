@@ -1,4 +1,5 @@
 import ParticleField from './components/ParticleField'
+import useCenterCard from './components/useCenterCard'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -11,6 +12,7 @@ import Contact from './components/Contact'
 import { profile } from './data'
 
 export default function App() {
+  useCenterCard()
   return (
     <div className="font-sans antialiased">
       <ParticleField />

@@ -16,7 +16,7 @@ export default function Education() {
               </div>
               <h3 className="text-lg font-semibold">{e.degree}</h3>
               <p className="mt-2 flex-1 text-sm text-neutral-400">{e.school}</p>
-              <p className="mt-4 w-fit rounded-md bg-white/5 px-2 py-1 text-[0.7rem] text-neutral-300">{e.place}</p>
+              <p className="mt-4 w-fit rounded-md bg-white/5 px-2 py-1 text-xs text-neutral-300">{e.place}</p>
             </motion.div>
           </Reveal>
         ))}

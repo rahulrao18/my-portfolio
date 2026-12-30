@@ -19,7 +19,11 @@
 
 html { scroll-behavior: smooth; }
 /* Phones only: Tailwind sizes are rem-based, so this scales text and spacing down together. */
-@media (width < 40rem) { html { font-size: 87.5%; } }
+@media (width < 40rem) {
+  html { font-size: 81.25%; }
+  /* The smallest text is enlarged a little so it stays readable after scaling down. */
+  :root { --text-xs: 0.8125rem; }
+}
 body { background: #0e0c0c; color: #e5e5e5; }
 ::selection { background: #b91c1c; color: white; }
 
@@ -54,6 +58,31 @@ body { background: #0e0c0c; color: #e5e5e5; }
 }
 @layer base {
   p { font-family: var(--font-mono); }
+}
+/* Phones: card groups become one row that swipes sideways. Unlayered so it wins over the grid utilities. */
+@media (width < 40rem) {
+  .rail {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Full screen width. The 15vw sides let the first and last cards reach the middle too. */
+    margin-inline: -1.25rem;
+    padding: 1rem 15vw;
+  }
+  /* One card stops in the middle, with part of its neighbours showing on both sides. */
+  .rail > * { flex: 0 0 70vw; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+  .rail .panel { transition: translate 0.3s, border-color 0.3s, background-color 0.3s, box-shadow 0.3s; }
+  .rail > [data-center] .panel {
+    translate: 0 -6px;
+    border-color: rgba(248, 113, 113, 0.6);
+    background-color: rgba(239, 68, 68, 0.1);
+    box-shadow: 0 0 18px rgba(220, 38, 38, 0.3);
+  }
+  .rail > [data-center] [class*='group-hover:shadow'] { box-shadow: 0 0 16px rgba(244, 63, 94, 0.6); }
+  .rail > [data-center] img { scale: 1.05; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
