@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 const LINK = 130 // max distance between two dots for a line
 const REACH = 170 // cursor radius that pushes dots away
 const SYMBOLS = ['</>', '{ }', '( )', '=>', '[ ]', ';']
-const MAX_SYMBOLS = 55 // light mode draws fewer points, because symbols are bigger than dots
+// Light mode draws fewer and fainter points, so the symbols stay behind the text. Phones get the fewest.
 
 // Full-screen network behind the whole site: dots in dark mode, code symbols in light mode.
 // It shifts against the cursor (nearer points move further) and points close to the cursor are pushed aside.
@@ -27,8 +27,10 @@ export default function ParticleField() {
       shift.x += ((mouse.x === null ? 0 : w / 2 - mouse.x) - shift.x) * 0.05
       shift.y += ((mouse.y === null ? 0 : h / 2 - mouse.y) - shift.y) * 0.05
       ctx.clearRect(0, 0, w, h)
+      const phone = w < 640
+      ctx.globalAlpha = light ? (phone ? 0.4 : 0.6) : 1
 
-      const points = (light ? dots.slice(0, MAX_SYMBOLS) : dots).map((d) => {
+      const points = (light ? dots.slice(0, phone ? 16 : 45) : dots).map((d) => {
         if (!reduced) {
           d.x = (d.x + d.vx + w) % w
           d.y = (d.y + d.vy + h) % h
