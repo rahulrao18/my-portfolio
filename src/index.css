@@ -28,6 +28,31 @@
 }
 
 html { scroll-behavior: smooth; }
+/*
+  Section divisions. The colours are the theme's own variables, so they are red in dark mode and blue in light.
+  Every second section gets a faint band, and each one starts with a line and a </> marker.
+*/
+main > section:nth-of-type(even) { background: color-mix(in srgb, var(--color-red-500) 7%, transparent); }
+main > section:not(#home)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-red-500) 70%, transparent), transparent);
+}
+main > section:not(#home)::after {
+  content: '</>';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 0.25rem 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--color-red-500) 50%, transparent);
+  border-radius: 999px;
+  background: var(--color-neutral-900);
+  color: var(--color-red-400);
+  font: 700 0.75rem/1.25rem var(--font-mono);
+}
 /* Phones only: Tailwind sizes are rem-based, so this scales text and spacing down together. */
 @media (width < 40rem) {
   html { font-size: 81.25%; }

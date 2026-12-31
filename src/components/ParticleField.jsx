@@ -3,9 +3,11 @@ import { useReducedMotion } from 'motion/react'
 
 const LINK = 130 // max distance between two dots for a line
 const REACH = 170 // cursor radius that pushes dots away
+const SYMBOLS = ['</>', '{ }', '( )', '=>', '[ ]', ';']
+const MAX_SYMBOLS = 55 // light mode draws fewer points, because symbols are bigger than dots
 
-// Full-screen dots behind the whole site. The field shifts against the cursor
-// (nearer dots move further) and dots close to the cursor are pushed aside.
+// Full-screen network behind the whole site: dots in dark mode, code symbols in light mode.
+// It shifts against the cursor (nearer points move further) and points close to the cursor are pushed aside.
 export default function ParticleField() {
   const ref = useRef(null)
   const reduced = useReducedMotion()
@@ -21,16 +23,12 @@ export default function ParticleField() {
     const shift = { x: 0, y: 0 }
 
     const draw = () => {
-      // Light mode hides the dots, so nothing is calculated until dark mode is back.
-      if (!reduced && document.documentElement.dataset.theme === 'light') {
-        frame = requestAnimationFrame(draw)
-        return
-      }
+      const light = document.documentElement.dataset.theme === 'light'
       shift.x += ((mouse.x === null ? 0 : w / 2 - mouse.x) - shift.x) * 0.05
       shift.y += ((mouse.y === null ? 0 : h / 2 - mouse.y) - shift.y) * 0.05
       ctx.clearRect(0, 0, w, h)
 
-      const points = dots.map((d) => {
+      const points = (light ? dots.slice(0, MAX_SYMBOLS) : dots).map((d) => {
         if (!reduced) {
           d.x = (d.x + d.vx + w) % w
           d.y = (d.y + d.vy + h) % h
@@ -47,14 +45,23 @@ export default function ParticleField() {
             y += (dy / dist) * push
           }
         }
-        return { x, y, r: 0.8 + d.depth * 1.6 }
+        return { x, y, r: 0.8 + d.depth * 1.6, size: 11 + d.depth * 6 }
       })
 
-      ctx.fillStyle = 'rgba(255, 237, 237, 0.75)'
+      ctx.fillStyle = light ? 'rgba(2, 132, 199, 0.8)' : 'rgba(255, 237, 237, 0.75)'
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      const line = light ? '2, 132, 199' : '255, 228, 228'
+      const strength = light ? 0.3 : 0.22
       points.forEach((a, i) => {
-        ctx.beginPath()
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2)
-        ctx.fill()
+        if (light) {
+          ctx.font = `700 ${a.size}px ui-monospace, Consolas, monospace`
+          ctx.fillText(SYMBOLS[i % SYMBOLS.length], a.x, a.y)
+        } else {
+          ctx.beginPath()
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2)
+          ctx.fill()
+        }
         for (let j = i + 1; j < points.length; j++) {
           const b = points[j]
           const dx = a.x - b.x
@@ -62,7 +69,7 @@ export default function ParticleField() {
           const squared = dx * dx + dy * dy
           if (squared < LINK * LINK) {
             const dist = Math.sqrt(squared)
-            ctx.strokeStyle = `rgba(255, 228, 228, ${0.22 * (1 - dist / LINK)})`
+            ctx.strokeStyle = `rgba(${line}, ${strength * (1 - dist / LINK)})`
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)
@@ -99,6 +106,10 @@ export default function ParticleField() {
     }
     const onLeave = () => { mouse.x = null; mouse.y = null }
 
+    // With reduced motion nothing loops, so the still picture is redrawn when the theme changes.
+    const themeWatch = new MutationObserver(() => reduced && draw())
+    themeWatch.observe(document.documentElement, { attributeFilter: ['data-theme'] })
+
     resize()
     if (!reduced) frame = requestAnimationFrame(draw)
     window.addEventListener('resize', resize)
@@ -106,6 +117,7 @@ export default function ParticleField() {
     document.documentElement.addEventListener('pointerleave', onLeave)
     return () => {
       cancelAnimationFrame(frame)
+      themeWatch.disconnect()
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onMove)
       document.documentElement.removeEventListener('pointerleave', onLeave)

@@ -38,15 +38,13 @@
 html[data-theme='light'] { color-scheme: light; }
 html[data-theme='light'] body { background: #fbfdff; color: #1e2a44; }
 html[data-theme='light'] ::selection { background: #0369a1; color: #fff; }
-.particles { opacity: 1; }
-html[data-theme='light'] .particles { opacity: 0; }
 body { overflow-x: clip; }
 
 /* The pieces that use fixed colours instead of Tailwind's variables. */
 @layer components {
-  [data-mode='light'] .panel { background: #fff; border-color: rgba(56, 130, 200, 0.2); box-shadow: 0 10px 30px rgba(70, 130, 190, 0.12); }
+  [data-mode='light'] .panel { background: rgba(255, 255, 255, 0.35); border-color: rgba(255, 255, 255, 0.85); box-shadow: 0 10px 30px rgba(70, 130, 190, 0.12); }
 }
-[data-mode='light'] .glass { background: #fff; border-color: rgba(56, 130, 200, 0.25); }
+[data-mode='light'] .glass { background: rgba(255, 255, 255, 0.35); border-color: rgba(255, 255, 255, 0.85); }
 [data-mode='light'] .chip { color: #075985; background: #e8f4fd; border-color: rgba(56, 130, 200, 0.25); }
 [data-mode='light'] .gradient-text { background-image: linear-gradient(90deg, #075985, #0284c7, #a16207); }
 [data-mode='light'] .nav-shell { background: rgba(255, 255, 255, 0.82); border-color: rgba(56, 130, 200, 0.2); box-shadow: 0 8px 24px rgba(70, 130, 190, 0.15); }
@@ -63,7 +61,7 @@ body { overflow-x: clip; }
 }
 /* Phones: the card in the middle of a swipe row. */
 @media (width < 40rem) {
-  [data-mode='light'] .rail > [data-center] .panel { border-color: #38bdf8; background-color: #eef8ff; box-shadow: 0 0 18px rgba(14, 165, 233, 0.3); }
+  [data-mode='light'] .rail > [data-center] .panel { border-color: #38bdf8; background-color: rgba(232, 244, 253, 0.55); box-shadow: 0 0 18px rgba(14, 165, 233, 0.3); }
   [data-mode='light'] .rail > [data-center] [class*='group-hover:shadow'] { box-shadow: 0 0 16px rgba(14, 165, 233, 0.45); }
 }
 
