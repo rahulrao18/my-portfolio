@@ -4,28 +4,7 @@
   mostly by giving Tailwind's colour variables new values.
 */
 
-/* Registered as colours so the browser can blend them smoothly from one mode to the other. */
-@property --ink { syntax: '<color>'; inherits: true; initial-value: #e5e5e5; }
-@property --color-white { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-black { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-neutral-200 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-neutral-300 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-neutral-400 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-neutral-500 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-neutral-900 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-red-100 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-red-300 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-red-400 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-red-500 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-red-600 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-red-900 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-red-950 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-rose-100 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-rose-200 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-rose-300 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-rose-500 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --color-emerald-300 { syntax: '<color>'; inherits: true; initial-value: transparent; }
-
+:root { --ink: #e5e5e5; }
 [data-zone] { color: var(--ink); }
 
 [data-mode='light'] {
@@ -89,20 +68,15 @@ body { overflow-x: clip; }
 }
 
 /* Decorations that belong to one mode. */
-.light-fx { opacity: 0; visibility: hidden; translate: 0 90px; }
-[data-mode='light'] .light-fx { opacity: 1; visibility: visible; translate: none; }
-[data-mode='light'] .dark-fx { opacity: 0; visibility: hidden; scale: 0.6; }
-/* The halo tumbles off when darkness arrives. */
-.light-fx.halo { translate: 0 430px; rotate: 70deg; }
-[data-mode='light'] .light-fx.halo { translate: none; rotate: none; }
+.light-fx { opacity: 0; visibility: hidden; }
+[data-mode='light'] .light-fx { opacity: 1; visibility: visible; }
+[data-mode='light'] .dark-fx { opacity: 0; visibility: hidden; }
 
 .cloud { animation: drift ease-in-out infinite alternate; }
-.bob { animation: bob 5s ease-in-out infinite; }
 .aura-ring { border: 2px solid #f2cc60; opacity: 0; animation: ripple 4.8s ease-out infinite; }
 .sparkle { animation: twinkle 3s ease-in-out infinite; }
 .feather { opacity: 0; animation: feather linear infinite; }
 @keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
-@keyframes bob { 50% { transform: translateY(-8px); } }
 @keyframes ripple { 0% { transform: scale(0.8); opacity: 0; } 30% { opacity: 0.8; } 100% { transform: scale(1.25); opacity: 0; } }
 @keyframes twinkle { 0%, 100% { transform: scale(0.4); opacity: 0.2; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
 @keyframes feather {
@@ -112,72 +86,9 @@ body { overflow-x: clip; }
   100% { transform: translate(-8px, 420px) rotate(-20deg); opacity: 0; }
 }
 
-/* ---- The switch. data-ready is set after the first paint; data-turn only while a part is changing. ---- */
-
-html[data-ready] body { transition: background-color 1s ease, color 1s ease; }
-html[data-ready] .particles { transition: opacity 1s ease; }
-html[data-ready] [data-zone] {
-  transition-property: --ink, --color-white, --color-black, --color-neutral-200, --color-neutral-300, --color-neutral-400,
-    --color-neutral-500, --color-neutral-900, --color-red-100, --color-red-300, --color-red-400, --color-red-500,
-    --color-red-600, --color-red-900, --color-red-950, --color-rose-100, --color-rose-200, --color-rose-300,
-    --color-rose-500, --color-emerald-300;
-  transition-duration: 1s;
-}
-html[data-ready] :is(.light-fx, .dark-fx) { transition: opacity 1s ease, translate 1.2s ease, rotate 1.2s ease, scale 1.2s ease, visibility 0s 1.2s; }
-html[data-ready] [data-mode='light'] .light-fx { transition-delay: 0s; }
-html[data-ready] [data-mode='dark'] .dark-fx { transition-delay: 0s; }
-html[data-ready] .light-fx.halo { transition: translate 1.3s cubic-bezier(0.55, -0.45, 0.9, 0.6), rotate 1.3s ease-in, opacity 0.4s 1s, visibility 0s 1.4s; }
-html[data-ready] [data-mode='light'] .light-fx.halo { transition: translate 1.2s ease, rotate 1.2s ease, opacity 0.6s; }
-
-[data-turn='dark'] { animation: glitch 0.6s steps(2, end); }
-[data-turn='light'] { animation: bloom 1s ease-out; }
-[data-turn='dark'] .panel:not([data-photo]) { animation: flip-dark 1s cubic-bezier(0.3, 1.4, 0.5, 1) var(--turn-delay, 0s) both; }
-[data-turn='light'] .panel:not([data-photo]) { animation: float-up 1s ease-out var(--turn-delay, 0s) both; }
-[data-turn='dark'] [data-photo] { animation: turn-dark 1.2s ease-in-out; }
-[data-turn='light'] [data-photo] { animation: turn-light 1.2s ease-in-out; }
-[data-turn='dark'] .hero-name { animation: split 1.4s steps(3, end); }
-
-@keyframes glitch {
-  0% { filter: brightness(1); }
-  15% { filter: brightness(2.2) saturate(3); transform: translateX(-14px) skewX(3deg); }
-  35% { filter: brightness(0.3); transform: translateX(11px) skewX(-3deg); }
-  55% { filter: brightness(1.7) hue-rotate(-25deg); transform: translateX(-6px); }
-  75% { filter: brightness(0.6); transform: translateX(3px); }
-  100% { filter: none; transform: none; }
-}
-@keyframes bloom { 40% { filter: brightness(1.12) drop-shadow(0 0 18px #fde68a); } }
-@keyframes flip-dark {
-  0% { transform: perspective(800px) rotateY(0); }
-  45% { transform: perspective(800px) rotateY(90deg) scale(0.85); box-shadow: 0 0 40px #dc2626; }
-  100% { transform: perspective(800px) rotateY(360deg); }
-}
-@keyframes float-up { 40% { transform: translateY(-22px) scale(1.04); box-shadow: 0 20px 40px rgba(234, 179, 8, 0.35); } }
-@keyframes turn-dark {
-  45% { transform: perspective(900px) rotateY(180deg) scale(0.82) rotate(-6deg); box-shadow: 0 0 70px 14px #dc2626; }
-  100% { transform: perspective(900px) rotateY(360deg); }
-}
-@keyframes turn-light {
-  45% { transform: perspective(900px) rotateY(-180deg) translateY(-24px); box-shadow: 0 0 70px 20px #fde68a; }
-  100% { transform: perspective(900px) rotateY(-360deg); }
-}
-@keyframes split {
-  20% { text-shadow: -8px 0 #22d3ee, 8px 0 #ef4444; }
-  40% { text-shadow: 7px 3px #22d3ee, -7px -3px #ef4444; }
-  60% { text-shadow: -4px 0 #ef4444, 4px 0 #7f1d1d; }
-  80% { text-shadow: 0 0 30px #ef4444; }
-}
-
-/* A thin line of fire or light that leads the change down the screen. */
-.sweep { position: fixed; inset-inline: 0; top: 0; height: 4px; z-index: 60; pointer-events: none; opacity: 0; animation: sweep 2.2s ease-in-out both; }
-.sweep-dark { background: #fb7185; box-shadow: 0 0 24px 8px #dc2626, 0 -30px 60px 20px rgba(220, 38, 38, 0.35); }
-.sweep-light { background: #fff; box-shadow: 0 0 24px 8px #fde68a, 0 -30px 60px 20px rgba(253, 224, 130, 0.45); }
-@keyframes sweep { 0% { transform: translateY(0); opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(100dvh); opacity: 0; } }
-
-/* ---- Phones and tablets: a light switch that does not freeze slower devices. ---- */
-html[data-lite] *, html[data-lite] *::before, html[data-lite] *::after { transition: none !important; }
-html[data-lite]::view-transition-old(root) { animation: none; }
-html[data-lite]::view-transition-new(root) { animation: reveal 0.45s ease-out; }
-@keyframes reveal {
-  from { clip-path: circle(0 at var(--switch-x) var(--switch-y)); }
-  to { clip-path: circle(150% at var(--switch-x) var(--switch-y)); }
-}
+/*
+  ---- The switch: one short cross-fade of the whole page, the same in both directions. ----
+  The browser fades between two pictures of the screen, so the page is not redrawn on every frame.
+*/
+html[data-switching] *, html[data-switching] *::before, html[data-switching] *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }

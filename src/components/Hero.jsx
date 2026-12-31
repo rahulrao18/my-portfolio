@@ -3,7 +3,7 @@ import { motion, useTransform } from 'motion/react'
 import Circuit from './Circuit'
 import useMouse from './useMouse'
 import LoadingImage from './LoadingImage'
-import { Aura, Halo, Sky, Sparkles } from './LightDecor'
+import { Aura, Sky, Sparkles } from './LightDecor'
 import { profile } from '../data'
 import photo from '../assets/profile.webp'
 
@@ -101,7 +101,6 @@ export default function Hero() {
               <LoadingImage src={photo} alt={profile.name} fetchPriority="high" />
             </div>
           </div>
-          <Halo />
           <Sparkles />
           <ul className="intro-labels absolute z-20 -left-4 bottom-2 space-y-1 text-[0.6rem] sm:bottom-6 sm:space-y-2 sm:text-xs font-medium sm:-left-16">
             {highlights.map((h) => (

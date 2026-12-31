@@ -31,17 +31,6 @@ export function Aura() {
   )
 }
 
-export function Halo() {
-  return (
-    <div aria-hidden="true" className="light-fx halo pointer-events-none absolute -top-12 left-[20%] z-10 w-3/5">
-      <svg viewBox="0 0 200 50" fill="none" className="bob w-full">
-        <ellipse cx="100" cy="25" rx="80" ry="15" stroke="#fde68a" strokeWidth="12" opacity=".6" />
-        <ellipse cx="100" cy="25" rx="80" ry="15" stroke="#eab308" strokeWidth="4" />
-      </svg>
-    </div>
-  )
-}
-
 const sparkles = [
   { left: '-10%', top: '5%', size: 22, delay: '0s', color: '#eab308' },
   { left: '104%', top: '15%', size: 16, delay: '.8s', color: '#38bdf8' },
